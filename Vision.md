@@ -1,7 +1,7 @@
 
 ## 1. Project Goal
 
-Gesture Music is an application for creating music through natural human actions: hand gestures and rhythmic tapping.
+Motion Synthesizer is an application for creating music through natural human actions: hand gestures and rhythmic tapping.
 
 The application allows users to interact with musical instruments without needing to play a physical instrument. Users control the synthesizer through hand gestures, while the drum part is created by tapping a rhythm. The application recognizes the user's actions and converts them into musical sounds.
 
