@@ -1,39 +1,40 @@
-# Vision
 
-## 1. **Цель проекта** — приложение для создания музыки с помощью естественных действий пользователя: жестов рук и настукивания ритма.
+## 1. Project Goal
 
-Приложение позволяет взаимодействовать с музыкальными инструментами без необходимости играть на физическом инструменте. Пользователь управляет синтезатором с помощью жестов, а ритмическую партию ударных создаёт настукиванием. Программа распознаёт действия пользователя и преобразует их в музыкальное звучание.
+Gesture Music is an application for creating music through natural human actions: hand gestures and rhythmic tapping.
 
-## 2. **Основная идея**
+The application allows users to interact with musical instruments without needing to play a physical instrument. Users control the synthesizer through hand gestures, while the drum part is created by tapping a rhythm. The application recognizes the user's actions and converts them into musical sounds.
 
-Приложение объединяет два способа взаимодействия с музыкой:
+## 2. Core Idea
 
-- **Синтезатор:** управление звуком с помощью жестов рук, распознаваемых камерой.
-- **Ударные:** создание ритмического рисунка настукиванием с распознаванием звука через микрофон.
+The application combines two methods of musical interaction:
 
-Оба режима объединены в одном интерфейсе и предназначены для совместного создания музыкальных партий.
+- **Synthesizer:** sound control through hand gestures recognized by a camera.
+- **Drums:** creation of rhythmic patterns through tapping, with sound recognition via a microphone.
 
-## 3. **Целевая аудитория**
+Both modes are integrated into a single interface and are designed to work together to create musical parts.
 
-Приложение предназначено для людей, которые хотят экспериментировать с созданием музыки, в том числе для начинающих пользователей без музыкального образования и опыта игры на инструментах.
+## 3. Target Audience
 
-## 4. **Основные возможности**
+The application is intended for people who want to experiment with music creation, including beginners with no musical education or experience playing instruments.
 
-- Создание музыкальных партий с помощью жестов и настукивания.
-- Управление синтезатором с помощью распознавания жестов.
-- Распознавание ритма по звуку настукивания и его преобразование в партию ударных.
-- Настройка параметров музыкальных режимов.
-- Взаимодействие с приложением через единый визуальный интерфейс.
-- Возможность совместного использования синтезатора и ударных для создания музыкальной композиции.
+## 4. Key Features
 
-## 5. **Принципы проекта**
+- Creating musical parts through gestures and rhythmic tapping.
+- Controlling the synthesizer through gesture recognition.
+- Recognizing tapped rhythms from audio and converting them into drum parts.
+- Adjusting the parameters of each musical mode.
+- Interacting with the application through a unified visual interface.
+- Combining the synthesizer and drums to create a musical composition.
 
-- **Естественность:** управление основано на привычных действиях человека.
-- **Доступность:** для создания музыки не требуется физический музыкальный инструмент.
-- **Оперативность:** действия пользователя должны быстро отражаться в звучании.
-- **Понятность:** интерфейс должен быть простым и не отвлекать от музыкального процесса.
-- **Расширяемость:** архитектура должна позволять добавлять новые способы взаимодействия и музыкальные возможности.
+## 5. Project Principles
 
-## 6. **Ожидаемый результат**
+- **Natural interaction:** controls are based on familiar human actions.
+- **Accessibility:** users do not need a physical musical instrument to create music.
+- **Responsiveness:** the user's actions should be reflected in the sound with minimal delay.
+- **Simplicity:** the interface should be easy to understand and should not distract from the creative process.
+- **Extensibility:** the architecture should allow new interaction methods and musical features to be added.
 
-Рабочее приложение, в котором пользователь может создавать музыкальные партии двумя способами: управлять синтезатором жестами рук и формировать партию ударных настукиванием ритма. Приложение распознаёт соответствующие действия и преобразует их в звук, предоставляя единый интерфейс для музыкального эксперимента.
+## 6. Expected Outcome
+
+A working application that allows users to create musical parts in two ways: controlling the synthesizer through hand gestures and creating drum parts by tapping rhythms. The application recognizes the corresponding actions and converts them into sound, providing a unified interface for musical experimentation.
