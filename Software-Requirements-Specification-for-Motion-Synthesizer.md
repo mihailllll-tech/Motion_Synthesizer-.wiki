@@ -1,305 +1,565 @@
-## 1. Authors
+1.  АВТОРЫ
 
-- Bogdan Myakishev
-- Egor Egorov
-- Mikhail Kalantaev
+-   Мякишев Богдан
+-   Егоров Егор
+-   Калантаев Михаил
 
-## 2. Introduction
+2.  ВВЕДЕНИЕ
 
-Motion Synthesizer is a web application that allows users to create music through natural physical interactions.
+2.1. Назначение документа
 
-The application provides two main modes: Synthesizer and Drums.
+Данный документ описывает функциональные и нефункциональные требования к
+веб-приложению Motion Synthesizer.
 
-In Synthesizer mode, the user controls musical sounds using hand gestures captured by a camera. The system recognizes gestures and converts them into musical commands, such as playing chords, changing inversions and controlling dynamics.
+Документ предназначен для участников команды разработки и используется
+как основа для проектирования, реализации и тестирования приложения.
 
-In Drums mode, the user creates rhythmic patterns by tapping. The application receives audio from a microphone, detects individual taps and records their timing. The recorded rhythm can then be played repeatedly as a drum loop.
+2.2. Назначение проекта
 
-The application provides a unified graphical interface for selecting modes and configuring musical parameters. Both modes use a shared Audio Engine responsible for sound generation and playback.
+Motion Synthesizer — веб-приложение для создания музыки без
+использования традиционных музыкальных инструментов.
 
-The main goal of the project is to make music creation more intuitive and accessible without requiring traditional musical instruments or controllers.
+Пользователь может создавать музыку двумя способами: - С помощью жестов
+рук, которые распознаются камерой и преобразуются в музыкальные ноты и
+аккорды. - С помощью ритмических постукиваний, которые обнаруживаются
+микрофоном и преобразуются в партии ударных инструментов.
 
-## 3. Glossary
+Приложение позволяет записывать созданные музыкальные партии в циклы
+(Loops), воспроизводить их и комбинировать между собой.
 
-**Synthesizer** — a mode in which musical sounds are controlled using hand gestures.
+2.3. Область применения
 
-**Drums** — a mode in which rhythmic patterns are created by tapping and detected through microphone input.
+Приложение предназначено для: - Экспериментов с созданием музыки без
+физических инструментов. - Создания ритмических и мелодических
+последовательностей. - Совместного использования партий ударных и
+синтезатора. - Музыкальных экспериментов с управлением через жесты и
+постукивания.
 
-**Gesture Recognition** — the process of detecting and interpreting hand gestures using camera input.
+2.4. Основные возможности
 
-**Tap Detection** — the process of detecting individual taps in microphone audio.
+-   Управление синтезатором с помощью жестов рук.
+-   Создание партий ударных с помощью постукиваний.
+-   Выбор инструментов синтезатора и ударных.
+-   Настройка BPM и музыкального размера.
+-   Запись и воспроизведение Synth Loop.
+-   Запись и воспроизведение Drum Loop.
+-   Независимое управление двумя циклами.
+-   Одновременное воспроизведение Synth Loop и Drum Loop.
 
-**Audio Engine** — the component responsible for generating sounds, processing musical commands and playing audio.
+3.  ОБЩЕЕ ОПИСАНИЕ
 
-**Synth Controller** — the component that converts recognized gestures into musical commands.
+3.1. Перспектива продукта
 
-**Drum Loop Controller** — the component that records, manages and plays drum patterns.
+Motion Synthesizer является веб-приложением, работающим в браузере.
 
-**BPM (Beats Per Minute)** — the tempo of music, measured in beats per minute.
+Для взаимодействия с окружающей средой приложение использует: - Камеру
+для получения изображения рук пользователя. - Микрофон для обнаружения
+постукиваний. - Web Audio API для генерации и воспроизведения звука.
 
-**Time Signature** — a musical parameter that defines the number and type of beats in a measure, for example 4/4 or 3/4.
+Приложение состоит из пользовательского интерфейса, системы
+распознавания жестов, системы обнаружения постукиваний, музыкальных
+контроллеров, системы управления циклами, системы синхронизации и
+аудиодвижка.
 
-**Bar (Measure)** — a segment of music containing a fixed number of beats determined by the time signature.
+3.2. Режимы работы
 
-**Drum Loop** — a recorded rhythmic pattern that can be repeated continuously.
+Synthesizer Mode: Пользователь управляет синтезатором с помощью жестов
+рук. Распознанные жесты преобразуются в музыкальные события: ноты,
+аккорды, инверсии и другие параметры звучания.
 
-**Chord** — a group of musical notes played together.
+Drums Mode: Пользователь создает ритмические последовательности с
+помощью постукиваний. Микрофон обнаруживает факт постукивания и
+фиксирует его временную отметку. Каждое постукивание преобразуется в
+удар выбранного типа ударного инструмента.
 
-**Inversion** — a different arrangement of the notes in a chord.
+3.3. Система циклов (Loop System)
 
-**Dynamics** — the variation in the intensity or loudness of musical sounds.
+В приложении предусмотрены два независимых музыкальных цикла:
 
-**Velocity** — a parameter representing the intensity of a musical event.
+Synth Loop — записывает и воспроизводит музыкальные события синтезатора.
 
-## 4. Actors
+Drum Loop — записывает и воспроизводит события ударных инструментов.
 
-### 4.1. User
+Оба цикла используют общую систему синхронизации, но имеют независимые
+записи и настройки длины.
 
-The primary actor who interacts with the application.
+Synth Loop и Drum Loop могут: - Записываться отдельно друг от друга. -
+Воспроизводиться одновременно. - Иметь разную продолжительность. -
+Повторяться независимо друг от друга.
 
-Goals and responsibilities:
-- Select the Synthesizer or Drums mode.
-- Configure musical parameters.
-- Perform hand gestures to control synthesizer sounds.
-- Tap rhythms to create drum patterns.
-- Start and stop playback.
+Например, если Drum Loop имеет длину 2 такта, а Synth Loop — 4 такта, то
+Drum Loop повторится после двух тактов, пока Synth Loop продолжит
+воспроизведение. Через четыре такта оба цикла снова совпадут по началу.
 
-### 4.2. Camera
+3.4. Музыкальные параметры
 
-An external device used to provide video input for gesture recognition.
+BPM (Beats Per Minute): Определяет темп воспроизведения. Используется
+обоими режимами.
 
-Goals and responsibilities:
-- Capture video of the user's hands.
-- Provide video input to the Gesture Recognition component.
+Time Signature: Определяет количество долей в одном такте. Пользователь
+может выбрать: - 3/4 — три доли в такте. - 4/4 — четыре доли в такте.
 
-### 4.3. Microphone
+Number of Bars: Определяет количество тактов в цикле. Настраивается
+отдельно для Synth Loop и Drum Loop.
 
-An external device used to provide audio input for tap detection.
+Все музыкальные события могут располагаться на любой доле такта.
 
-Goals and responsibilities:
-- Capture the user's tapping sounds.
-- Provide audio input to the Tap Detection component.
+При обнаружении нового аккорда в режиме Synthesizer его смена
+планируется на ближайшую следующую долю.
 
-## 5. Functional Requirements
+3.5. Ограничения обнаружения постукиваний
 
-### 5.1. Strategic Use-cases
+Система Tap Detection определяет только факт постукивания и его
+временную отметку.
 
-#### 5.1.1. UC-S-1: Create music using hand gestures
+Интенсивность или сила постукивания не измеряется и не используется.
 
-The user selects Synthesizer mode and controls musical sounds through hand gestures.
+Все удары одного выбранного типа ударного инструмента воспроизводятся с
+одинаковой громкостью независимо от силы физического постукивания.
 
-#### 5.1.2. UC-S-2: Create music using rhythmic tapping
+4.  ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ
 
-The user selects Drums mode, configures the rhythm and records a drum loop by tapping.
+Synthesizer — режим создания музыкальных звуков с помощью жестов рук.
 
-### 5.2. Use-cases for User
+Drums — режим создания ритмических последовательностей с помощью
+постукиваний.
 
-#### 5.2.1. UC-1: Select application mode
+Gesture Recognition — система распознавания жестов рук с помощью камеры.
 
-Actors: User.
+Tap Detection — система обнаружения постукиваний с помощью микрофона.
 
-Goals:
-- Select the desired music creation mode.
-- Access the controls for the selected mode.
+Audio Engine — компонент, отвечающий за генерацию и воспроизведение
+звука.
 
-Precondition:
-- The application is open.
+Synth Controller — компонент, преобразующий жесты в музыкальные события
+синтезатора.
 
-Trigger condition:
-- The user selects one of the mode buttons.
+Drum Controller — компонент, преобразующий обнаруженные постукивания в
+события ударных инструментов.
 
-Main success scenario:
-1. The user opens the application.
-2. The application displays the available modes.
-3. The user selects Synthesizer or Drums.
-4. The application activates the selected mode.
-5. The application displays the corresponding settings.
+Loop — музыкальный цикл, который записывает и повторяет
+последовательность событий.
 
-#### 5.2.2. UC-2: Configure synthesizer settings
+Synth Loop — цикл музыкальных событий синтезатора.
 
-Actors: User.
+Drum Loop — цикл событий ударных инструментов.
 
-Goals:
-- Select the starting note.
-- Select the synthesizer instrument.
+BPM (Beats Per Minute) — количество долей в минуту.
 
-Precondition:
-- Synthesizer mode is active.
+Beat — музыкальная доля.
 
-Trigger condition:
-- The user changes one of the synthesizer settings.
+Bar — музыкальный такт.
 
-Main success scenario:
-1. The user opens Synthesizer mode.
-2. The application displays synthesizer settings.
-3. The user selects a starting note.
-4. The user selects an instrument.
-5. The application updates the synthesizer configuration.
+Time Signature — музыкальный размер, определяющий количество долей в
+такте.
 
-#### 5.2.3. UC-3: Play sounds using hand gestures
+Chord — аккорд, состоящий из нескольких нот.
 
-Actors: User, Camera.
+Inversion — обращение аккорда, при котором меняется порядок расположения
+его нот.
 
-Goals:
-- Control musical sounds through hand gestures.
-- Play chords and control their musical characteristics.
+Dynamics — параметры динамики звучания.
 
-Precondition:
-- Synthesizer mode is active.
-- Camera access is available.
+5.  ПОЛЬЗОВАТЕЛИ И ВНЕШНИЕ СИСТЕМЫ
 
-Trigger condition:
-- The user performs a recognizable hand gesture.
+5.1. User
 
-Main success scenario:
-1. The camera captures the user's hands.
-2. Gesture Recognition detects and interprets the gestures.
-3. The recognized gesture information is sent to the Synth Controller.
-4. The Synth Controller determines the required musical action.
-5. The Synth Controller sends a musical command to the Audio Engine.
-6. The Audio Engine generates and plays the corresponding sound.
-7. When the user releases the gesture, the corresponding sound is stopped when applicable.
+Основной пользователь приложения. Выбирает режимы работы, настраивает
+параметры, создает музыкальные события и управляет воспроизведением
+циклов.
 
-#### 5.2.4. UC-4: Configure drum settings
+5.2. Camera
 
-Actors: User.
+Внешнее устройство, предоставляющее видеопоток для распознавания жестов
+рук.
 
-Goals:
-- Configure the tempo and structure of a drum loop.
-- Select the desired drum sound.
+5.3. Microphone
 
-Precondition:
-- Drums mode is active.
+Внешнее устройство, предоставляющее аудиопоток для обнаружения
+постукиваний.
 
-Trigger condition:
-- The user changes a drum setting.
+6.  ВАРИАНТЫ ИСПОЛЬЗОВАНИЯ
 
-Main success scenario:
-1. The user opens Drums mode.
-2. The application displays drum settings.
-3. The user selects the tempo (BPM).
-4. The user selects the number of bars in the loop.
-5. The user selects the time signature.
-6. The user selects the drum type, such as Kick, Snare, Closed Hi-Hat, Open Hi-Hat, Tom or Clap.
-7. The application updates the drum configuration.
+6.1. Основные сценарии использования
 
-#### 5.2.5. UC-5: Record a drum loop
+UC-S-1. Создание музыки с помощью жестов.
 
-Actors: User, Microphone.
+Пользователь выбирает режим Synthesizer, настраивает инструмент и
+начальную ноту, после чего управляет звучанием с помощью жестов рук.
 
-Goals:
-- Create a rhythmic pattern by tapping.
-- Record the timing of individual taps.
+UC-S-2. Создание ритма с помощью постукиваний.
 
-Precondition:
-- Drums mode is active.
-- Microphone access is available.
-- Drum settings have been configured.
+Пользователь выбирает режим Drums, выбирает тип ударного инструмента и
+создает ритмическую последовательность постукиваниями.
 
-Trigger condition:
-- The user performs the first tap.
+UC-S-3. Создание композиции с использованием двух циклов.
 
-Main success scenario:
-1. The microphone captures the user's tapping sounds.
-2. Tap Detection identifies the first tap.
-3. The Drum Loop Controller starts recording.
-4. The user continues tapping to create a rhythm.
-5. The system records the timing and intensity of detected taps.
-6. Recording continues for the configured loop length.
-7. The system finishes recording and prepares the drum loop for playback.
+Пользователь записывает Synth Loop и Drum Loop, после чего запускает их
+одновременно для создания музыкальной композиции.
 
-#### 5.2.6. UC-6: Play and stop a drum loop
+6.2. Подробные сценарии использования
 
-Actors: User.
+UC-1. Выбор режима работы
 
-Goals:
-- Play the recorded drum loop repeatedly.
-- Stop loop playback when desired.
+Актор: User.
 
-Precondition:
-- A drum loop has been recorded.
+Предусловие: Приложение запущено.
 
-Trigger condition:
-- The user starts or stops playback.
+Основной сценарий: 1. Пользователь открывает приложение. 2. Приложение
+отображает доступные режимы. 3. Пользователь выбирает Synthesizer или
+Drums. 4. Приложение отображает настройки выбранного режима.
 
-Main success scenario:
-1. The user starts playback.
-2. The Drum Loop Controller sends the recorded rhythmic events to the Audio Engine.
-3. The Audio Engine plays the drum pattern.
-4. The pattern repeats continuously.
-5. The user selects the stop action.
-6. The application stops loop playback.
+Результат: Выбранный режим активирован.
 
-Alternative scenario — No recorded loop:
-1. The user attempts to start playback.
-2. The application informs the user that no drum loop has been recorded.
-3. Playback does not start.
+UC-2. Настройка общих музыкальных параметров
 
-### 5.3. Use-cases for Camera
+Актор: User.
 
-#### 5.3.1. UC-7: Provide video input
+Предусловие: Приложение запущено.
 
-Actors: Camera.
+Основной сценарий: 1. Пользователь открывает настройки ритма. 2.
+Пользователь задает значение BPM. 3. Пользователь выбирает музыкальный
+размер: 3/4 или 4/4. 4. Приложение сохраняет настройки. 5. Новые
+параметры используются обоими режимами и системой синхронизации.
 
-Goals:
-- Provide video input for hand gesture recognition.
+Результат: Общие музыкальные параметры настроены.
 
-The detailed description is provided in UC-3.
+UC-3. Настройка синтезатора
 
-### 5.4. Use-cases for Microphone
+Актор: User.
 
-#### 5.4.1. UC-8: Provide audio input
+Предусловие: Выбран режим Synthesizer.
 
-Actors: Microphone.
+Основной сценарий: 1. Пользователь открывает настройки синтезатора. 2.
+Пользователь выбирает инструмент. 3. Пользователь задает начальную ноту.
+4. Приложение сохраняет настройки.
 
-Goals:
-- Provide audio input for tap detection.
+Результат: Синтезатор готов к работе с выбранными параметрами.
 
-The detailed description is provided in UC-5.
+UC-4. Создание звука с помощью жестов
 
-## 6. System-wide Functional Requirements
+Актор: User.
 
-1. The application shall provide two main modes: Synthesizer and Drums.
-2. The application shall allow the user to switch between modes.
-3. The application shall use a shared Audio Engine for sound generation and playback.
-4. The application shall pass recognized gestures to the Synth Controller.
-5. The application shall pass detected taps to the Drum Loop Controller.
-6. The application shall pass musical commands from both controllers to the Audio Engine.
-7. The application shall request permission before accessing the camera or microphone.
-8. The application shall inform the user when camera or microphone access is unavailable.
-9. The application shall apply user-selected settings to the corresponding mode.
+Предусловие: Выбран режим Synthesizer. Камера доступна приложению.
 
-## 7. Non-functional Requirements
+Основной сценарий: 1. Приложение получает видеопоток с камеры. 2.
+Gesture Recognition обнаруживает руки пользователя. 3. Система
+распознает жест. 4. Распознанный жест передается в Synth Controller. 5.
+Synth Controller определяет соответствующие музыкальные параметры. 6.
+Synth Controller передает музыкальное событие в Audio Engine. 7. Audio
+Engine воспроизводит звук.
 
-### 7.1. Environment
+Результат: Пользователь управляет звучанием синтезатора с помощью
+жестов.
 
-1. The application shall run in a modern web browser.
-2. The frontend shall be implemented using HTML, CSS and JavaScript.
-3. Audio generation and playback shall use the Web Audio API.
-4. Camera input shall use the browser's media access capabilities.
-5. Microphone input shall use the browser's media access capabilities.
-6. Camera and microphone access shall require user permission.
-7. Camera and microphone access shall be provided through a secure context, such as HTTPS or localhost.
+UC-5. Настройка Drum Loop
 
-### 7.2. Performance
+Актор: User.
 
-1. Gesture recognition should provide sufficiently fast feedback for interactive music creation.
-2. Tap detection should identify rhythmic events with minimal delay.
-3. Audio playback should maintain stable timing and avoid noticeable interruptions.
-4. Changes to musical settings should be applied without unnecessary delays.
-5. Drum loops should repeat continuously without noticeable timing drift.
+Предусловие: Выбран режим Drums.
 
-### 7.3. Reliability
+Основной сценарий: 1. Пользователь открывает настройки ударных. 2.
+Пользователь выбирает тип ударного инструмента. 3. Пользователь задает
+количество тактов Drum Loop. 4. Приложение сохраняет настройки.
 
-1. The application shall handle unavailable camera or microphone devices without crashing.
-2. The application shall handle denied device permissions and inform the user.
-3. Invalid parameter values shall not be accepted.
-4. The application shall not attempt to play a drum loop if no loop has been recorded.
-5. Errors in one mode should not prevent the user from switching to the other mode.
+Результат: Drum Loop готов к записи.
 
-### 7.4. Extensibility
+UC-6. Запись Drum Loop
 
-1. The application architecture shall allow new synthesizer instruments to be added.
-2. New drum sound types shall be configurable without redesigning the entire application.
-3. New gestures and gesture mappings shall be supported.
-4. The system shall allow additional musical parameters to be introduced.
-5. The Gesture Recognition, Tap Detection, Controllers and Audio Engine components shall remain logically separated to simplify future development and maintenance.
+Актор: User.
+
+Предусловие: Выбран режим Drums. Микрофон доступен приложению.
+
+Основной сценарий: 1. Пользователь запускает запись Drum Loop. 2.
+Приложение начинает запись музыкальных событий. 3. Пользователь создает
+ритм с помощью постукиваний. 4. Tap Detection обнаруживает каждое
+постукивание и фиксирует его временную отметку. 5. Информация о
+постукивании передается в Drum Controller. 6. Drum Controller определяет
+музыкальную позицию события и выбранный тип ударного инструмента. 7.
+Событие передается в Loop Manager. 8. Loop Manager сохраняет событие
+относительно начала цикла. 9. После завершения установленного количества
+тактов запись завершается.
+
+Результат: Drum Loop записан и готов к воспроизведению.
+
+UC-7. Запись Synth Loop
+
+Актор: User.
+
+Предусловие: Выбран режим Synthesizer. Камера доступна приложению.
+
+Основной сценарий: 1. Пользователь задает количество тактов Synth Loop.
+2. Пользователь запускает запись Synth Loop. 3. Приложение начинает
+запись музыкальных событий. 4. Пользователь создает музыкальные события
+с помощью жестов. 5. Gesture Recognition распознает жесты. 6. Synth
+Controller преобразует жесты в музыкальные события. 7. События
+передаются в Loop Manager. 8. Loop Manager сохраняет события
+относительно начала цикла. 9. После завершения установленного количества
+тактов запись завершается.
+
+Результат: Synth Loop записан и готов к воспроизведению.
+
+UC-8. Смена аккорда на следующей доле
+
+Актор: User.
+
+Предусловие: Выбран режим Synthesizer.
+
+Основной сценарий: 1. Пользователь выполняет жест, соответствующий
+новому аккорду. 2. Gesture Recognition распознает жест. 3. Synth
+Controller получает информацию о новом аккорде. 4. Synth Controller
+определяет ближайшую следующую музыкальную долю. 5. Система планирует
+смену аккорда на эту долю. 6. Audio Engine воспроизводит новый аккорд в
+запланированный момент.
+
+Результат: Смена аккорда происходит синхронно с музыкальным ритмом.
+
+UC-9. Воспроизведение Loop
+
+Актор: User.
+
+Предусловие: Хотя бы один цикл записан.
+
+Основной сценарий: 1. Пользователь запускает воспроизведение Synth Loop,
+Drum Loop или обоих циклов. 2. Loop Manager передает сохраненные события
+соответствующим контроллерам. 3. Контроллеры передают события в Audio
+Engine. 4. Audio Engine воспроизводит события в соответствии с
+временными позициями. 5. После завершения цикла его воспроизведение
+начинается заново. 6. Если оба цикла активны, они воспроизводятся
+одновременно и независимо друг от друга.
+
+Результат: Записанные музыкальные циклы воспроизводятся и повторяются.
+
+UC-10. Остановка Loop
+
+Актор: User.
+
+Предусловие: Хотя бы один цикл воспроизводится.
+
+Основной сценарий: 1. Пользователь нажимает кнопку остановки нужного
+цикла. 2. Loop Manager останавливает воспроизведение выбранного цикла.
+3. Другой цикл продолжает воспроизведение, если он был активен.
+
+Результат: Выбранный цикл остановлен.
+
+UC-11. Предоставление видеопотока
+
+Актор: Camera.
+
+Предусловие: Приложение запросило доступ к камере.
+
+Основной сценарий: 1. Приложение запрашивает разрешение на использование
+камеры. 2. Пользователь предоставляет разрешение. 3. Камера передает
+видеопоток приложению. 4. Gesture Recognition получает видеоданные для
+анализа.
+
+Альтернативный сценарий: Если пользователь не предоставляет разрешение,
+приложение сообщает о невозможности использования управления жестами.
+
+Результат: Видеопоток доступен системе распознавания жестов.
+
+UC-12. Предоставление аудиопотока
+
+Актор: Microphone.
+
+Предусловие: Приложение запросило доступ к микрофону.
+
+Основной сценарий: 1. Приложение запрашивает разрешение на использование
+микрофона. 2. Пользователь предоставляет разрешение. 3. Микрофон
+передает аудиопоток приложению. 4. Tap Detection анализирует аудиопоток
+и обнаруживает постукивания.
+
+Альтернативный сценарий: Если пользователь не предоставляет разрешение,
+приложение сообщает о невозможности использования управления
+постукиваниями.
+
+Результат: Аудиопоток доступен системе обнаружения постукиваний.
+
+7.  ФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ
+
+FR-1. Приложение должно предоставлять два режима работы: Synthesizer и
+Drums.
+
+FR-2. Пользователь должен иметь возможность переключаться между
+режимами.
+
+FR-3. Приложение должно запрашивать разрешение на использование камеры
+для работы Gesture Recognition.
+
+FR-4. Приложение должно получать видеопоток с камеры и передавать его
+системе Gesture Recognition.
+
+FR-5. Gesture Recognition должна распознавать жесты рук пользователя и
+передавать результаты в Synth Controller.
+
+FR-6. Synth Controller должен преобразовывать распознанные жесты в
+музыкальные события синтезатора.
+
+FR-7. Пользователь должен иметь возможность выбрать инструмент
+синтезатора.
+
+FR-8. Пользователь должен иметь возможность задать начальную ноту
+синтезатора.
+
+FR-9. Система должна поддерживать управление аккордами и их обращениями
+с помощью жестов.
+
+FR-10. Synth Controller должен планировать смену аккорда на ближайшую
+следующую музыкальную долю.
+
+FR-11. Система должна поддерживать динамику звучания синтезатора, если
+соответствующие параметры предоставляются системой распознавания.
+
+FR-12. Приложение должно запрашивать разрешение на использование
+микрофона для работы Tap Detection.
+
+FR-13. Tap Detection должна обнаруживать факт постукивания и фиксировать
+его временную отметку.
+
+FR-14. Tap Detection не должна измерять или передавать интенсивность
+постукивания.
+
+FR-15. Drum Controller должен преобразовывать обнаруженные постукивания
+в музыкальные события ударных инструментов.
+
+FR-16. Пользователь должен иметь возможность выбирать тип ударного
+инструмента: Kick, Snare, Closed Hi-Hat, Open Hi-Hat, Tom или Clap.
+
+FR-17. Удары одного выбранного типа инструмента должны воспроизводиться
+с одинаковой громкостью независимо от силы постукивания.
+
+FR-18. Пользователь должен иметь возможность задавать общий темп BPM.
+
+FR-19. Изменение BPM должно применяться к обоим режимам и общей системе
+синхронизации.
+
+FR-20. Пользователь должен иметь возможность выбрать музыкальный размер
+3/4 или 4/4.
+
+FR-21. Количество долей в такте должно быть общим для обоих режимов.
+
+FR-22. Пользователь должен иметь возможность отдельно задавать
+количество тактов Synth Loop и Drum Loop.
+
+FR-23. Приложение должно поддерживать запись музыкальных событий
+синтезатора в Synth Loop.
+
+FR-24. Приложение должно поддерживать запись событий ударных
+инструментов в Drum Loop.
+
+FR-25. Loop Manager должен сохранять позиции музыкальных событий
+относительно начала соответствующего цикла.
+
+FR-26. Приложение должно поддерживать воспроизведение Synth Loop и Drum
+Loop.
+
+FR-27. Synth Loop и Drum Loop должны иметь возможность воспроизводиться
+одновременно.
+
+FR-28. Synth Loop и Drum Loop должны повторяться независимо друг от
+друга в соответствии со своей длиной.
+
+FR-29. Пользователь должен иметь возможность независимо останавливать
+Synth Loop и Drum Loop.
+
+FR-30. Система должна обеспечивать синхронизацию музыкальных событий с
+общими BPM и музыкальным размером.
+
+FR-31. Музыкальные события должны иметь возможность располагаться на
+любой доле такта.
+
+FR-32. Audio Engine должен обеспечивать генерацию и воспроизведение
+звуков синтезатора и ударных инструментов, в том числе одновременное
+воспроизведение обоих типов звука.
+
+8.  НЕФУНКЦИОНАЛЬНЫЕ ТРЕБОВАНИЯ
+
+8.1. Совместимость
+
+Приложение должно работать в современном веб-браузере с поддержкой
+необходимых Web API.
+
+Для работы с камерой и микрофоном приложение должно использовать
+соответствующие браузерные API.
+
+Для генерации звука должен использоваться Web Audio API.
+
+8.2. Производительность
+
+Приложение должно обеспечивать воспроизведение звука без заметных
+задержек.
+
+Распознавание жестов и обнаружение постукиваний не должны существенно
+нарушать воспроизведение звука.
+
+Система синхронизации должна обеспечивать точное планирование
+музыкальных событий.
+
+8.3. Надежность
+
+Приложение должно корректно обрабатывать отсутствие доступа к камере или
+микрофону.
+
+Приложение должно корректно обрабатывать ошибки при работе с
+аудиоустройствами.
+
+Остановка одного цикла не должна приводить к остановке другого цикла.
+
+8.4. Расширяемость
+
+Архитектура приложения должна позволять добавлять новые инструменты
+синтезатора и ударных.
+
+Архитектура должна позволять расширять набор распознаваемых жестов.
+
+Система управления циклами должна допускать расширение функциональности
+без необходимости дублирования логики для разных режимов.
+
+9.  ОГРАНИЧЕНИЯ ПРОЕКТА
+
+10. Приложение разрабатывается как веб-приложение и работает в браузере.
+
+11. Для распознавания жестов требуется камера.
+
+12. Для обнаружения постукиваний требуется микрофон.
+
+13. Для генерации звука используется Web Audio API.
+
+14. Оба режима используют общий Audio Engine.
+
+15. Оба режима используют общий BPM и общее количество долей в такте.
+
+16. Поддерживаются музыкальные размеры 3/4 и 4/4.
+
+17. Количество тактов Synth Loop и Drum Loop настраивается независимо.
+
+18. Synth Loop и Drum Loop могут воспроизводиться одновременно и
+    повторяться независимо друг от друга.
+
+19. Музыкальные события могут располагаться на любой доле такта.
+
+20. Смена аккорда синтезатора планируется на ближайшую следующую долю.
+
+21. Tap Detection фиксирует только факт постукивания и его временную
+    отметку. Интенсивность постукивания не используется.
+
+22. Все удары одного типа ударного инструмента имеют одинаковую
+    громкость независимо от силы постукивания.
+
+23. ОЖИДАЕМЫЙ РЕЗУЛЬТАТ
+
+В результате разработки должно быть создано веб-приложение, позволяющее
+пользователю создавать музыкальные композиции с помощью жестов рук и
+постукиваний.
+
+Пользователь должен иметь возможность: - Управлять синтезатором с
+помощью жестов. - Создавать ритмические партии с помощью постукиваний. -
+Настраивать музыкальные параметры. - Записывать отдельные циклы
+синтезатора и ударных. - Воспроизводить циклы независимо или
+одновременно. - Создавать композиции из нескольких синхронизированных
+музыкальных партий.
+
+Приложение должно предоставлять простой и понятный интерфейс для
+взаимодействия с музыкальными инструментами без необходимости
+использовать физические MIDI-контроллеры или традиционные музыкальные
+инструменты.
